@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuối Kì 1 - Hub Ôn Tập</title>
+  <!-- Tailwind CSS để tạo giao diện hiện đại, đáp ứng tốt trên mọi thiết bị -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font chữ Inter cho độ sắc nét cao -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Hiệu ứng chuyển cảnh mượt mà giữa các trang */
+    .fade-in {
+      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Nền gradient nhẹ nhàng toàn trang */
+    body {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 45%, #ede9fe 100%);
+    }
+    /* Đổ bóng mềm cho thẻ */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 text-slate-800 antialiased">
+
+  <!-- Khung chứa chính của ứng dụng -->
+  <main class="w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-10 shadow-2xl shadow-slate-900/10 transition-all duration-300">
+
+    <!-- ==================== TRANG CHỦ HUB ==================== -->
+    <div id="view-hub" class="fade-in">
+      <!-- Phần đầu trang: Ảnh đại diện & Tiêu đề -->
+      <header class="text-center mb-8 sm:mb-10">
+        <div class="relative w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-5 rounded-full p-1 bg-gradient-to-tr from-sky-500 via-blue-500 to-indigo-500 shadow-lg shadow-sky-500/30">
+          <!-- Sử dụng ảnh người dùng đã tải lên, có ảnh dự phòng nếu chạy cục bộ chưa có file -->
+          <img
+            src="GEM_PHOTO_D38511BC-D00D-4FE1-B870-0DABC149FA74_L0_001_recent_photo_A2F4C160-C39A-4732-A17A-62271AAE166A.jpg"
+            alt="Ảnh đại diện Hub Cuối Kì 1"
+            class="w-full h-full object-cover rounded-full bg-slate-100"
+            style="object-position: center 20%;"
+            onerror="this.onerror=null; this.src='https://placehold.co/256x256/e0f2fe/0284c7?text=Avatar';"
+          >
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-600 to-indigo-600 bg-clip-text text-transparent mb-2">
+          Cuối Kì 1
+        </h1>
+        <p class="text-sm sm:text-base text-slate-500 font-medium">
+          Tổng hợp tài liệu &amp; ôn tập
+        </p>
+      </header>
+
+      <!-- Lưới 2 thẻ môn học: xếp dọc trên điện thoại, cạnh nhau trên máy tính -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Thẻ Mục 1: Tin học -->
+        <button
+          type="button"
+          onclick="openSection('tinhoc')"
+          class="group text-left bg-white rounded-2xl p-6 border border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-xl hover:shadow-sky-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center focus:outline-none focus:ring-2 focus:ring-sky-500"
+        >
+          <div class="w-16 h-16 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
+            <!-- Icon máy tính inline SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2">Tin học</h2>
+          <p class="text-sm text-slate-500 leading-relaxed mb-5">
+            Tài liệu, code mẫu và đề ôn tập cuối kì 1
+          </p>
+          <span class="mt-auto inline-flex items-center px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-sky-50 text-sky-600 group-hover:bg-sky-500 group-hover:text-white transition-colors duration-200">
+            Mở mục Tin học →
+          </span>
+        </button>
+
+        <!-- Thẻ Mục 2: Hoá -->
+        <button
+          type="button"
+          onclick="openSection('hoa')"
+          class="group text-left bg-white rounded-2xl p-6 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        >
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-200">
+            <!-- Icon bình thí nghiệm inline SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2">Hoá</h2>
+          <p class="text-sm text-slate-500 leading-relaxed mb-5">
+            Lý thuyết trọng tâm, bài tập và đề ôn tập
+          </p>
+          <span class="mt-auto inline-flex items-center px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white transition-colors duration-200">
+            Mở mục Hoá →
+          </span>
+        </button>
+      </section>
+    </div>
+
+    <!-- ==================== CHI TIẾT MÔN TIN HỌC ==================== -->
+    <div id="view-tinhoc" class="hidden fade-in">
+      <!-- Nút quay lại Hub -->
+      <div class="flex items-center justify-between mb-6">
+        <button
+          type="button"
+          onclick="backToHub()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+        >
+          ← Quay lại Hub
+        </button>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-700">
+          Tin học
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Môn Tin học</h2>
+          <p class="text-sm text-slate-500">Tổng hợp tài liệu, code mẫu &amp; đề luyện tập cuối kì 1</p>
+        </div>
+      </div>
+
+      <!-- Danh sách các mục ôn tập Tin học -->
+      <div class="space-y-3">
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 transition-colors flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1">📘 Lý thuyết trọng tâm</h3>
+            <p class="text-sm text-slate-500">Tóm tắt các khái niệm, cấu trúc dữ liệu, mạng máy tính và thuật toán cơ bản cần nhớ.</p>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-600">Tài liệu</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 transition-colors flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1">💻 Code mẫu tham khảo</h3>
+            <p class="text-sm text-slate-500">Các đoạn code HTML/CSS, Python hoặc C++ thường gặp trong bài kiểm tra thực hành.</p>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-600">Thực hành</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 transition-colors flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1">📝 Đề luyện tập cuối kì 1</h3>
+            <p class="text-sm text-slate-500">Bộ câu hỏi trắc nghiệm và tự luận mô phỏng theo cấu trúc đề thi chính thức.</p>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-600">Đề thi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CHI TIẾT MÔN HOÁ ==================== -->
+    <div id="view-hoa" class="hidden fade-in">
+      <!-- Nút quay lại Hub -->
+      <div class="flex items-center justify-between mb-6">
+        <button
+          type="button"
+          onclick="backToHub()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+        >
+          ← Quay lại Hub
+        </button>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+          Hoá học
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Môn Hoá</h2>
+          <p class="text-sm text-slate-500">Hệ thống phương trình, lý thuyết trọng tâm &amp; đề ôn tập</p>
+        </div>
+      </div>
+
+      <!-- Danh sách các mục ôn tập Hoá -->
+      <div class="space-y-3">
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 transition-colors flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1">⚗️ Chuỗi phương trình phản ứng</h3>
+            <p class="text-sm text-slate-500">Tổng hợp các phương trình quan trọng, điều kiện phản ứng và cách cân bằng nhanh.</p>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600">Phương trình</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 transition-colors flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1">📚 Lý thuyết trọng tâm</h3>
+            <p class="text-sm text-slate-500">Tính chất hoá học, vật lí, nhận biết chất và công thức tính toán thường dùng.</p>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600">Lý thuyết</span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 transition-colors flex items-start justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1">📝 Đề luyện tập cuối kì 1</h3>
+            <p class="text-sm text-slate-500">Các đề ôn tập bám sát chương trình kèm hướng dẫn giải chi tiết từng câu.</p>
+          </div>
+          <span class="shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-600">Đề thi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chân trang -->
+    <footer class="mt-8 pt-5 border-t border-slate-200/70 text-center text-xs sm:text-sm text-slate-400">
+      © 2026 Hub Cuối Kì 1
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * Chuyển từ trang chủ Hub sang trang chi tiết của môn học được chọn.
+     * @param {'tinhoc' | 'hoa'} sectionId - Mã mục cần mở
+     */
+    function openSection(sectionId) {
+      const hubView = document.getElementById('view-hub');
+      const tinHocView = document.getElementById('view-tinhoc');
+      const hoaView = document.getElementById('view-hoa');
+
+      hubView.classList.add('hidden');
+      tinHocView.classList.add('hidden');
+      hoaView.classList.add('hidden');
+
+      const targetView = document.getElementById(`view-${sectionId}`);
+      if (targetView) {
+        targetView.classList.remove('hidden');
+        // Kích hoạt lại hiệu ứng fade-in
+        targetView.classList.remove('fade-in');
+        void targetView.offsetWidth;
+        targetView.classList.add('fade-in');
+      }
+    }
+
+    /**
+     * Quay trở về màn hình chính của Hub.
+     */
+    function backToHub() {
+      const hubView = document.getElementById('view-hub');
+      const tinHocView = document.getElementById('view-tinhoc');
+      const hoaView = document.getElementById('view-hoa');
+
+      tinHocView.classList.add('hidden');
+      hoaView.classList.add('hidden');
+      hubView.classList.remove('hidden');
+      // Kích hoạt lại hiệu ứng fade-in
+      hubView.classList.remove('fade-in');
+      void hubView.offsetWidth;
+      hubView.classList.add('fade-in');
+    }
+  </script>
+</body>
+</html>
